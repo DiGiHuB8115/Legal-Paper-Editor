@@ -8,12 +8,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700&family=Gayathri:wght@400;700&family=Manjari:wght@400;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Serif+Malayalam:wght@400;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* Default: Colorful Professional Black / Dark Theme */
     :root {
       --bg-gradient: radial-gradient(circle at top left, #111827 0%, #05070c 55%, #0a141c 100%);
       --header-bg: linear-gradient(135deg, #090d16 0%, #111c33 50%, #0b242a 100%);
-      --panel-bg: rgba(17, 24, 39, 0.92);
-      --panel-border: rgba(56, 189, 248, 0.35);
+      --panel-bg: #111827;
+      --panel-border: rgba(56, 189, 248, 0.4);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --input-bg: #0f172a;
@@ -21,22 +20,19 @@
       --accent-cyan: #38bdf8;
       --accent-green: #4ade80;
       --accent-gold: #facc15;
-      --accent-pink: #f472b6;
-      --accent-purple: #a78bfa;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
 
-    /* Light / Day Mode */
     body.light-mode {
       --bg-gradient: linear-gradient(135deg, #d7f3e3 0%, #e8f8f0 50%, #cfece0 100%);
       --header-bg: linear-gradient(135deg, #0b192c 0%, #132a46 60%, #0f3d3e 100%);
-      --panel-bg: rgba(255, 255, 255, 0.95);
+      --panel-bg: #ffffff;
       --panel-border: #86efac;
       --text-main: #0f172a;
       --text-muted: #475569;
       --input-bg: #f8fafc;
       --input-border: #cbd5e1;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+      --shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
     }
 
     * {
@@ -50,10 +46,9 @@
       background: var(--bg-gradient);
       color: var(--text-main);
       min-height: 100vh;
-      transition: background 0.3s ease, color 0.3s ease;
     }
 
-    /* ================= OFFICIAL DiGi HEADER ================= */
+    /* ================= HEADER ================= */
     .digi-header {
       position: sticky;
       top: 0;
@@ -62,33 +57,33 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      padding: 10px 22px;
+      gap: 10px;
+      padding: 10px 16px;
       background: var(--header-bg);
-      border-bottom: 3px solid transparent;
-      border-image: linear-gradient(90deg, #38bdf8, #4ade80, #facc15, #f472b6) 1;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+      border-bottom: 3px solid #38bdf8;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
     }
 
-    /* Original Round DiGi Handshake Logo */
     .digi-logo-circle {
-      width: 58px;
-      height: 58px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       padding: 2px;
       background: linear-gradient(135deg, #38bdf8, #4ade80, #facc15);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.65), 0 0 8px rgba(74, 222, 128, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       overflow: hidden;
+      font-weight: 800;
+      color: #fff;
+      font-size: 0.9rem;
     }
 
     .digi-logo-circle img {
@@ -97,111 +92,152 @@
       object-fit: cover;
       border-radius: 50%;
       background: #0b1120;
-      display: block;
     }
 
     .digi-title-wrap {
       display: flex;
       flex-direction: column;
-      line-height: 1.15;
+      line-height: 1.2;
     }
 
     .digi-brand-name {
-      font-size: 1.65rem;
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      background: linear-gradient(90deg, #38bdf8 0%, #4ade80 50%, #facc15 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #38bdf8;
     }
 
     .digi-subtitle {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: #cbd5e1;
       font-weight: 600;
-      letter-spacing: 0.8px;
     }
 
-    /* Right Side: Equal-Sized Time & Date + Compact Theme Toggle */
     .header-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .datetime-pill {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: rgba(15, 23, 42, 0.75);
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.85);
       border: 1.5px solid rgba(56, 189, 248, 0.55);
       border-radius: 999px;
-      padding: 6px 16px;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+      padding: 5px 12px;
     }
 
-    .time-text,
-    .date-text {
-      font-size: 1.12rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
-
-    .time-text {
-      color: #38bdf8;
-    }
-
-    .date-text {
-      color: #4ade80;
-    }
-
-    .datetime-sep {
-      color: #facc15;
+    .time-text, .date-text {
+      font-size: 0.92rem;
       font-weight: 700;
     }
+
+    .time-text { color: #38bdf8; }
+    .date-text { color: #4ade80; }
+    .datetime-sep { color: #facc15; font-weight: 700; }
 
     .theme-toggle {
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1.5px solid #facc15;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
-      font-size: 1.15rem;
+      font-size: 1rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .theme-toggle:hover {
-      background: rgba(250, 204, 21, 0.25);
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
-      transform: scale(1.08);
-    }
-
-    /* ================= CONTROLS PANEL ================= */
+    /* ================= CONTROLS ================= */
     .controls-wrapper {
-      max-width: 1220px;
-      margin: 18px auto 10px;
-      padding: 0 14px;
+      max-width: 1180px;
+      margin: 14px auto 10px;
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
     .control-card {
       background: var(--panel-bg);
       border: 1px solid var(--panel-border);
-      border-radius: 16px;
-      padding: 16px 18px;
+      border-radius: 14px;
+      padding: 14px;
       box-shadow: var(--shadow);
-      backdrop-filter: blur(8px);
+    }
+
+    .paste-card {
+      border: 2px solid var(--accent-green);
+    }
+
+    .paste-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .paste-header h3 {
+      font-size: 0.98rem;
+      color: var(--accent-green);
+    }
+
+    body.light-mode .paste-header h3 {
+      color: #15803d;
+    }
+
+    .paste-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .page-count-badge {
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    body.light-mode .page-count-badge {
+      color: #0369a1;
+      border-color: #0369a1;
+    }
+
+    #masterInput {
+      width: 100%;
+      min-height: 170px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 0.96rem;
+      line-height: 1.65;
+      font-family: 'Noto Sans Malayalam', sans-serif;
+      resize: vertical;
+      outline: none;
+    }
+
+    #masterInput:focus {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.25);
     }
 
     .controls-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 11px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
       align-items: end;
     }
 
@@ -212,7 +248,7 @@
     }
 
     .field label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--accent-cyan);
     }
@@ -223,114 +259,68 @@
 
     .field input,
     .field select {
-      padding: 8px 10px;
-      border-radius: 9px;
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 8px;
       border: 1px solid var(--input-border);
       background: var(--input-bg);
       color: var(--text-main);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.2s ease;
     }
 
-    .field input:focus,
-    .field select:focus {
-      border-color: var(--accent-green);
-    }
-
-    /* Colorful Toolbar */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-      margin-top: 14px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px dashed var(--panel-border);
     }
 
     .btn {
-      padding: 7px 13px;
-      border-radius: 9px;
-      border: 1px solid var(--input-border);
-      background: var(--input-bg);
-      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: none;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.18s ease;
       font-family: inherit;
     }
 
-    .btn:hover {
-      border-color: var(--accent-cyan);
-      transform: translateY(-1px);
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-cyan { background: #0284c7; color: #fff; }
+    .btn-purple { background: #7c3aed; color: #fff; }
+    .btn-gold { background: #eab308; color: #0f172a; }
+    .btn-pink { background: #db2777; color: #fff; }
+
+    /* ================= LIVE PREVIEW ================= */
+    .preview-heading {
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin: 8px 0 6px;
     }
 
-    .btn-cyan {
-      background: linear-gradient(135deg, #0284c7, #06b6d4);
-      color: #ffffff;
-      border: none;
-    }
-
-    .btn-green {
-      background: linear-gradient(135deg, #16a34a, #22c55e);
-      color: #ffffff;
-      border: none;
-    }
-
-    .btn-purple {
-      background: linear-gradient(135deg, #7c3aed, #a855f7);
-      color: #ffffff;
-      border: none;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #d97706, #eab308);
+    body.light-mode .preview-heading {
       color: #0f172a;
-      border: none;
     }
 
-    .btn-pink {
-      background: linear-gradient(135deg, #db2777, #ec4899);
-      color: #ffffff;
-      border: none;
-    }
-
-    .btn-danger {
-      background: #dc2626;
-      color: #ffffff;
-      border: none;
-    }
-
-    .btn-cyan:hover,
-    .btn-green:hover,
-    .btn-purple:hover,
-    .btn-gold:hover,
-    .btn-pink:hover {
-      opacity: 0.92;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-    }
-
-    .toolbar-sep {
-      width: 1px;
-      height: 24px;
-      background: var(--panel-border);
-      margin: 0 2px;
-    }
-
-    /* ================= WORKSPACE / PAGES ================= */
     .workspace {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 26px;
-      padding: 14px 14px 60px;
-      overflow-x: auto;
+      gap: 22px;
+      padding: 8px 10px 50px;
+      width: 100%;
+      overflow-x: hidden;
     }
 
-    .page-container {
+    .page-wrapper {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -338,31 +328,27 @@
     }
 
     .page-meta {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--accent-gold);
-      padding: 0 4px;
+      color: var(--accent-cyan);
     }
 
     body.light-mode .page-meta {
-      color: #1e293b;
+      color: #0369a1;
+    }
+
+    .scale-box {
+      transform-origin: top center;
     }
 
     .paper-sheet {
       background: #ffffff;
       color: #000000;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
-      border-radius: 3px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       position: relative;
       overflow: hidden;
-      transition: width 0.2s ease, height 0.2s ease;
     }
 
-    /* Visual stamp guide on Page 1 (Hidden during print) */
     .stamp-guide {
       position: absolute;
       top: 0;
@@ -370,10 +356,10 @@
       right: 0;
       background: repeating-linear-gradient(
         -45deg,
-        rgba(22, 163, 74, 0.09),
-        rgba(22, 163, 74, 0.09) 10px,
-        rgba(2, 132, 199, 0.09) 10px,
-        rgba(2, 132, 199, 0.09) 20px
+        rgba(22, 163, 74, 0.1),
+        rgba(22, 163, 74, 0.1) 10px,
+        rgba(2, 132, 199, 0.1) 10px,
+        rgba(2, 132, 199, 0.1) 20px
       );
       border-bottom: 1.5px dashed #16a34a;
       display: flex;
@@ -384,12 +370,12 @@
       color: #15803d;
       font-weight: 700;
       text-align: center;
-      padding: 8px;
+      padding: 6px;
       z-index: 2;
     }
 
     .stamp-guide small {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: #0369a1;
       font-weight: 600;
     }
@@ -400,7 +386,7 @@
       left: 0;
       right: 0;
       border-top: 1px dashed #94a3b8;
-      background: rgba(148, 163, 184, 0.08);
+      background: rgba(148, 163, 184, 0.1);
       pointer-events: none;
       display: flex;
       align-items: center;
@@ -410,71 +396,57 @@
       z-index: 2;
     }
 
-    .editor-area {
+    .page-content {
       width: 100%;
       height: 100%;
-      outline: none;
-      font-size: 12pt;
-      line-height: 1.6;
-      text-align: justify;
       color: #000000;
+      overflow: hidden;
       white-space: pre-wrap;
       word-wrap: break-word;
-      overflow-y: auto;
     }
 
-    /* ================= 1:1 PRINT SETTINGS ================= */
-    @media print {
-      body {
-        background: #ffffff !important;
-      }
+    #cmProbe, #measurer {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      visibility: hidden;
+      pointer-events: none;
+    }
 
-      .digi-header,
-      .controls-wrapper,
-      .page-meta,
-      .stamp-guide,
-      .footer-guide {
+    #cmProbe {
+      width: 10cm;
+      height: 10cm;
+    }
+
+    #measurer {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    /* ================= EXACT 1:1 PRINT ================= */
+    @media print {
+      body { background: #ffffff !important; }
+      .digi-header, .controls-wrapper, .preview-heading, .page-meta, .stamp-guide, .footer-guide, #cmProbe, #measurer {
         display: none !important;
       }
-
-      .workspace {
-        padding: 0 !important;
-        gap: 0 !important;
-        display: block !important;
-      }
-
-      .page-container {
-        display: block !important;
-        page-break-after: always;
-        break-after: page;
-      }
-
-      .page-container:last-child {
-        page-break-after: auto;
-        break-after: auto;
-      }
-
-      .paper-sheet {
-        box-shadow: none !important;
-        border-radius: 0 !important;
-        margin: 0 !important;
-        overflow: visible !important;
-      }
-
-      .editor-area {
-        overflow: visible !important;
-      }
+      .workspace { padding: 0 !important; gap: 0 !important; display: block !important; }
+      .page-wrapper { display: block !important; page-break-after: always; break-after: page; height: auto !important; }
+      .page-wrapper:last-child { page-break-after: auto; break-after: auto; }
+      .scale-box { transform: none !important; width: auto !important; height: auto !important; }
+      .paper-sheet { box-shadow: none !important; margin: 0 !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- OFFICIAL DiGi HEADER -->
+  <div id="cmProbe"></div>
+  <div id="measurer"></div>
+
+  <!-- HEADER -->
   <header class="digi-header">
     <div class="brand-group">
-      <!-- Original DiGi Round Handshake Logo -->
       <div class="digi-logo-circle" title="DiGi Official">
-        <img src="https://i.imgur.com/GLqbAYC.png" alt="DiGi Logo">
+        <img src="https://i.imgur.com/GLqbAYC.png" alt="DiGi" onerror="this.style.display='none'; this.parentElement.textContent='DiGi';">
       </div>
       <div class="digi-title-wrap">
         <span class="digi-brand-name">DiGi Legal Paper Editor</span>
@@ -492,13 +464,26 @@
     </div>
   </header>
 
-  <!-- CONTROLS -->
   <section class="controls-wrapper">
+    <!-- 1. DEDICATED PASTE & TYPE BOX (TOP) -->
+    <div class="control-card paste-card">
+      <div class="paste-header">
+        <h3>✍️ ഇവിടെ മാറ്റർ പേസ്റ്റ് ചെയ്യുക / ടൈപ്പ് ചെയ്യുക</h3>
+        <div class="paste-actions">
+          <button class="btn btn-green" onclick="pasteMatter()">📋 ഇവിടെ പേസ്റ്റ് ചെയ്യുക (Paste)</button>
+          <button class="btn btn-red" onclick="clearMatter()">🗑️ Clear</button>
+          <span class="page-count-badge" id="pageCountBadge">ആകെ പേജുകൾ: 1</span>
+        </div>
+      </div>
+      <textarea id="masterInput" oninput="paginateAndRender()" placeholder="മുകളിലെ 'ഇവിടെ പേസ്റ്റ് ചെയ്യുക' ബട്ടൺ അമർത്തുക അല്ലെങ്കിൽ ഈ ബോക്സിൽ തൊട്ട് നിങ്ങളുടെ മാറ്റർ പേസ്റ്റ് ചെയ്യുക... താഴെ ഓരോ പേജായി തനിയെ വിഭജിച്ച് കാണിക്കും."></textarea>
+    </div>
+
+    <!-- 2. PAPER & MARGIN SETTINGS -->
     <div class="control-card">
       <div class="controls-grid">
         <div class="field">
           <label>പേപ്പർ സൈസ് (Paper Size)</label>
-          <select id="paperSize" onchange="applyLayout()">
+          <select id="paperSize" onchange="paginateAndRender()">
             <option value="21.0,29.7" selected>A4 (21.0 × 29.7 cm)</option>
             <option value="21.59,35.56">Legal (21.59 × 35.56 cm)</option>
             <option value="21.59,33.02">Foolscap / FS (21.59 × 33.02 cm)</option>
@@ -508,7 +493,7 @@
 
         <div class="field">
           <label>മുദ്രപ്പത്രം (Stamp Paper)</label>
-          <select id="stampValue" onchange="applyLayout()">
+          <select id="stampValue" onchange="paginateAndRender()">
             <option value="₹100 മുദ്രപ്പത്രം (Indian Non-Judicial)" selected>₹100 Stamp Paper</option>
             <option value="₹10 മുദ്രപ്പത്രം">₹10 Stamp Paper</option>
             <option value="₹20 മുദ്രപ്പത്രം">₹20 Stamp Paper</option>
@@ -528,27 +513,27 @@
 
         <div class="field">
           <label>Page 1 Top (cm)</label>
-          <input type="number" id="p1Top" value="10.5" step="0.1" min="0" onchange="applyLayout()">
+          <input type="number" id="p1Top" value="10.5" step="0.1" min="0" oninput="paginateAndRender()">
         </div>
 
         <div class="field">
           <label>Page 1 Bottom (cm)</label>
-          <input type="number" id="p1Bottom" value="2.0" step="0.1" min="0" onchange="applyLayout()">
+          <input type="number" id="p1Bottom" value="2.0" step="0.1" min="0" oninput="paginateAndRender()">
         </div>
 
         <div class="field">
           <label>Next Pages Top/Btm (cm)</label>
-          <input type="number" id="nextTopBtm" value="2.5" step="0.1" min="0" onchange="applyLayout()">
+          <input type="number" id="nextTopBtm" value="2.5" step="0.1" min="0" oninput="paginateAndRender()">
         </div>
 
         <div class="field">
           <label>Left / Right Margin (cm)</label>
-          <input type="number" id="sideMargin" value="2.5" step="0.1" min="0" onchange="applyLayout()">
+          <input type="number" id="sideMargin" value="2.5" step="0.1" min="0" oninput="paginateAndRender()">
         </div>
 
         <div class="field">
           <label>ഫോണ്ട് (Font)</label>
-          <select id="fontFamily" onchange="applyTypography()">
+          <select id="fontFamily" onchange="paginateAndRender()">
             <option value="'Noto Sans Malayalam', sans-serif" selected>Noto Sans Malayalam</option>
             <option value="'Noto Serif Malayalam', serif">Noto Serif Malayalam</option>
             <option value="'Manjari', sans-serif">Manjari</option>
@@ -560,27 +545,21 @@
         </div>
 
         <div class="field">
-          <label>സൈസ് (pt) &amp; Line Height</label>
-          <div style="display:flex; gap:6px;">
-            <input type="number" id="fontSize" value="12" min="8" max="24" style="width:50%;" onchange="applyTypography()">
-            <input type="number" id="lineHeight" value="1.6" step="0.1" min="1" max="3" style="width:50%;" onchange="applyTypography()">
+          <label>Size (pt), Line &amp; Align</label>
+          <div style="display:flex; gap:4px;">
+            <input type="number" id="fontSize" value="12" min="8" max="24" style="width:32%;" oninput="paginateAndRender()">
+            <input type="number" id="lineHeight" value="1.6" step="0.1" min="1" max="3" style="width:32%;" oninput="paginateAndRender()">
+            <select id="textAlign" style="width:36%;" onchange="paginateAndRender()">
+              <option value="justify" selected>Justify</option>
+              <option value="left">Left</option>
+              <option value="center">Center</option>
+            </select>
           </div>
         </div>
       </div>
 
-      <!-- Colorful Formatting & Action Toolbar -->
       <div class="toolbar">
-        <button class="btn" onclick="fmt('bold')" title="Bold"><b>B</b></button>
-        <button class="btn" onclick="fmt('italic')" title="Italic"><i>I</i></button>
-        <button class="btn" onclick="fmt('underline')" title="Underline"><u>U</u></button>
-        <span class="toolbar-sep"></span>
-        <button class="btn" onclick="fmt('justifyLeft')">Left</button>
-        <button class="btn" onclick="fmt('justifyCenter')">Center</button>
-        <button class="btn" onclick="fmt('justifyRight')">Right</button>
-        <button class="btn" onclick="fmt('justifyFull')">Justify</button>
-        <span class="toolbar-sep"></span>
         <button class="btn btn-purple" onclick="addCustomPaper()">+ Custom Paper</button>
-        <button class="btn btn-green" onclick="addPage()">+ Add Page</button>
         <button class="btn btn-gold" onclick="saveDraft()">💾 Save JSON</button>
         <button class="btn btn-pink" onclick="document.getElementById('loadFile').click()">📂 Load JSON</button>
         <input type="file" id="loadFile" accept=".json" style="display:none" onchange="loadDraft(event)">
@@ -589,11 +568,12 @@
     </div>
   </section>
 
-  <!-- PAGES WORKSPACE -->
+  <div class="preview-heading">📄 ലൈവ് പ്രിന്റ് പ്രിവ്യൂ (ഓട്ടോ പേജ് സ്പ്ലിറ്റ്)</div>
+
+  <!-- AUTO-PAGINATED PREVIEW -->
   <main class="workspace" id="pagesWorkspace"></main>
 
   <script>
-    // Live Clock + Numeric Date + Shortened Malayalam Weekday (without 'ആഴ്ച')
     const mlDays = ['ഞായർ', 'തിങ്കൾ', 'ചൊവ്വ', 'ബുധൻ', 'വ്യാഴം', 'വെള്ളി', 'ശനി'];
 
     function updateClock() {
@@ -608,27 +588,49 @@
       const dd = String(now.getDate()).padStart(2, '0');
       const mm = String(now.getMonth() + 1).padStart(2, '0');
       const yyyy = now.getFullYear();
-      const dayName = mlDays[now.getDay()];
-      document.getElementById('liveDate').textContent = `${dd}/${mm}/${yyyy} (${dayName})`;
+      document.getElementById('liveDate').textContent = `${dd}/${mm}/${yyyy} (${mlDays[now.getDay()]})`;
     }
     setInterval(updateClock, 1000);
     updateClock();
 
-    // Default is Black/Dark Theme; Toggle switches to Light/Day Mode
     function toggleTheme() {
       document.body.classList.toggle('light-mode');
       const isLight = document.body.classList.contains('light-mode');
       document.getElementById('themeBtn').textContent = isLight ? '🌙' : '☀️';
-      localStorage.setItem('digi_editor_theme', isLight ? 'light' : 'dark');
+      try { localStorage.setItem('digi_editor_theme', isLight ? 'light' : 'dark'); } catch (e) {}
     }
 
-    if (localStorage.getItem('digi_editor_theme') === 'light') {
-      document.body.classList.add('light-mode');
-      document.getElementById('themeBtn').textContent = '🌙';
+    try {
+      if (localStorage.getItem('digi_editor_theme') === 'light') {
+        document.body.classList.add('light-mode');
+        document.getElementById('themeBtn').textContent = '🌙';
+      }
+    } catch (e) {}
+
+    // Dedicated Paste Button Function
+    async function pasteMatter() {
+      const box = document.getElementById('masterInput');
+      box.focus();
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            box.value = box.value ? (box.value + '\n' + text) : text;
+            paginateAndRender();
+            return;
+          }
+        }
+        alert('ഈ ബോക്സിൽ ലോംഗ് പ്രസ്സ് (Long Press) ചെയ്ത് Paste അമർത്തുക.');
+      } catch (err) {
+        alert('ഈ ബോക്സിൽ ലോംഗ് പ്രസ്സ് (Long Press) ചെയ്ത് Paste അമർത്തുക.');
+      }
     }
 
-    function fmt(command) {
-      document.execCommand(command, false, null);
+    function clearMatter() {
+      if (confirm('എല്ലാ മാറ്ററും മായ്ക്കണോ?')) {
+        document.getElementById('masterInput').value = '';
+        paginateAndRender();
+      }
     }
 
     function addCustomPaper() {
@@ -646,69 +648,21 @@
       opt.textContent = `${name} (${w} × ${h} cm)`;
       opt.selected = true;
       sel.appendChild(opt);
-      applyLayout();
+      paginateAndRender();
     }
 
-    function addPage(initialHTML = '') {
-      const workspace = document.getElementById('pagesWorkspace');
-      const idx = workspace.children.length + 1;
-
-      const container = document.createElement('div');
-      container.className = 'page-container';
-
-      const meta = document.createElement('div');
-      meta.className = 'page-meta';
-      meta.innerHTML = `
-        <span class="page-label">${idx === 1 ? 'Page 1 — മുദ്രപ്പത്രം (Stamp Paper)' : `Page ${idx} — തുടർപേജ് (Continuation)`}</span>
-        ${idx > 1 ? `<button class="btn btn-danger" style="padding:3px 9px;font-size:0.74rem;" onclick="removePage(this)">Delete Page</button>` : '<span>1:1 Print Ready</span>'}
-      `;
-
-      const sheet = document.createElement('div');
-      sheet.className = 'paper-sheet';
-
-      if (idx === 1) {
-        const stampGuide = document.createElement('div');
-        stampGuide.className = 'stamp-guide';
-        sheet.appendChild(stampGuide);
-
-        const footerGuide = document.createElement('div');
-        footerGuide.className = 'footer-guide';
-        footerGuide.textContent = 'Page 1 Bottom Margin';
-        sheet.appendChild(footerGuide);
-      }
-
-      const editor = document.createElement('div');
-      editor.className = 'editor-area';
-      editor.contentEditable = true;
-      editor.spellcheck = false;
-      editor.innerHTML = initialHTML || (idx === 1 ? 'ഇവിടെ നിങ്ങളുടെ കരാർ / രേഖ ടൈപ്പ് ചെയ്യുകയോ പേസ്റ്റ് ചെയ്യുകയോ ചെയ്യാം...' : '');
-
-      sheet.appendChild(editor);
-      container.appendChild(meta);
-      container.appendChild(sheet);
-      workspace.appendChild(container);
-
-      applyLayout();
-      applyTypography();
-    }
-
-    function removePage(btn) {
-      btn.closest('.page-container').remove();
-      document.querySelectorAll('.page-container').forEach((c, i) => {
-        const label = c.querySelector('.page-label');
-        if (label) {
-          label.textContent = i === 0 ? 'Page 1 — മുദ്രപ്പത്രം (Stamp Paper)' : `Page ${i + 1} — തുടർപേജ് (Continuation)`;
-        }
-      });
-    }
-
-    function applyLayout() {
-      const [w, h] = document.getElementById('paperSize').value.split(',').map(Number);
+    function paginateAndRender() {
+      const [wCm, hCm] = document.getElementById('paperSize').value.split(',').map(Number);
       const p1Top = parseFloat(document.getElementById('p1Top').value) || 0;
       const p1Bottom = parseFloat(document.getElementById('p1Bottom').value) || 0;
       const nextTB = parseFloat(document.getElementById('nextTopBtm').value) || 0;
       const side = parseFloat(document.getElementById('sideMargin').value) || 0;
+      const font = document.getElementById('fontFamily').value;
+      const sizePt = parseFloat(document.getElementById('fontSize').value) || 12;
+      const lineHeight = parseFloat(document.getElementById('lineHeight').value) || 1.6;
+      const align = document.getElementById('textAlign').value;
       const stampText = document.getElementById('stampValue').value;
+      const fullText = document.getElementById('masterInput').value;
 
       let printStyle = document.getElementById('dynamicPrintPage');
       if (!printStyle) {
@@ -716,46 +670,111 @@
         printStyle.id = 'dynamicPrintPage';
         document.head.appendChild(printStyle);
       }
-      printStyle.textContent = `@page { size: ${w}cm ${h}cm; margin: 0; }`;
+      printStyle.textContent = `@page { size: ${wCm}cm ${hCm}cm; margin: 0; }`;
 
-      document.querySelectorAll('.paper-sheet').forEach((sheet, idx) => {
-        sheet.style.width = `${w}cm`;
-        sheet.style.height = `${h}cm`;
+      const probe = document.getElementById('cmProbe');
+      const pxPerCm = (probe && probe.offsetWidth > 0) ? (probe.offsetWidth / 10) : 37.795;
 
-        const editor = sheet.querySelector('.editor-area');
-        if (idx === 0) {
-          editor.style.padding = `${p1Top}cm ${side}cm ${p1Bottom}cm ${side}cm`;
-          const sg = sheet.querySelector('.stamp-guide');
-          const fg = sheet.querySelector('.footer-guide');
-          if (sg) {
-            sg.style.height = `${p1Top}cm`;
-            sg.style.display = p1Top > 0 && !stampText.includes('Plain') ? 'flex' : 'none';
-            sg.innerHTML = `<span>${stampText}</span><small>പ്രിന്റ് ചെയ്യുമ്പോൾ ഈ ബോക്സ് വരില്ല (${p1Top} cm ഒഴിച്ചിട്ടിരിക്കുന്നു)</small>`;
-          }
-          if (fg) {
-            fg.style.height = `${p1Bottom}cm`;
-            fg.style.display = p1Bottom > 0 ? 'flex' : 'none';
-          }
+      const contentWidthPx = Math.max(50, (wCm - side * 2) * pxPerCm);
+      const p1MaxH = Math.max(40, (hCm - p1Top - p1Bottom) * pxPerCm - 2);
+      const nextMaxH = Math.max(40, (hCm - nextTB * 2) * pxPerCm - 2);
+
+      const measurer = document.getElementById('measurer');
+      measurer.style.width = `${contentWidthPx}px`;
+      measurer.style.fontFamily = font;
+      measurer.style.fontSize = `${sizePt}pt`;
+      measurer.style.lineHeight = lineHeight;
+      measurer.style.textAlign = align;
+
+      const tokens = fullText.length ? (fullText.match(/(\S+|\s+)/g) || []) : [];
+      const pages = [];
+      let currentPageText = '';
+      let currentMaxH = p1MaxH;
+
+      for (let i = 0; i < tokens.length; i++) {
+        const token = tokens[i];
+        const testText = currentPageText + token;
+        measurer.textContent = testText;
+
+        if (measurer.scrollHeight > currentMaxH && currentPageText.trim().length > 0) {
+          pages.push(currentPageText.trimEnd());
+          currentPageText = token.replace(/^\s+/, '');
+          currentMaxH = nextMaxH;
         } else {
-          editor.style.padding = `${nextTB}cm ${side}cm ${nextTB}cm ${side}cm`;
+          currentPageText = testText;
         }
-      });
-    }
+      }
+      pages.push(currentPageText);
 
-    function applyTypography() {
-      const font = document.getElementById('fontFamily').value;
-      const size = document.getElementById('fontSize').value || 12;
-      const lh = document.getElementById('lineHeight').value || 1.6;
+      const workspace = document.getElementById('pagesWorkspace');
+      workspace.innerHTML = '';
+      document.getElementById('pageCountBadge').textContent = `ആകെ പേജുകൾ: ${pages.length}`;
 
-      document.querySelectorAll('.editor-area').forEach(ed => {
-        ed.style.fontFamily = font;
-        ed.style.fontSize = `${size}pt`;
-        ed.style.lineHeight = lh;
+      const paperWidthPx = wCm * pxPerCm;
+      const paperHeightPx = hCm * pxPerCm;
+      const availScreenW = Math.max(280, window.innerWidth - 24);
+      const scale = availScreenW < paperWidthPx ? (availScreenW / paperWidthPx) : 1;
+
+      pages.forEach((pageText, idx) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'page-wrapper';
+
+        const meta = document.createElement('div');
+        meta.className = 'page-meta';
+        meta.textContent = idx === 0
+          ? `Page 1 — മുദ്രപ്പത്രം (Stamp Paper)`
+          : `Page ${idx + 1} — തുടർപേജ് (Continuation Sheet)`;
+
+        const scaleBox = document.createElement('div');
+        scaleBox.className = 'scale-box';
+        if (scale < 1) {
+          scaleBox.style.transform = `scale(${scale})`;
+          scaleBox.style.width = `${paperWidthPx}px`;
+          scaleBox.style.height = `${paperHeightPx * scale}px`;
+        }
+
+        const sheet = document.createElement('div');
+        sheet.className = 'paper-sheet';
+        sheet.style.width = `${wCm}cm`;
+        sheet.style.height = `${hCm}cm`;
+
+        if (idx === 0) {
+          if (p1Top > 0 && !stampText.includes('Plain')) {
+            const sg = document.createElement('div');
+            sg.className = 'stamp-guide';
+            sg.style.height = `${p1Top}cm`;
+            sg.innerHTML = `<span>${stampText}</span><small>പ്രിന്റ് ചെയ്യുമ്പോൾ ഈ ബോക്സ് വരില്ല (${p1Top} cm ഒഴിച്ചിട്ടിരിക്കുന്നു)</small>`;
+            sheet.appendChild(sg);
+          }
+          if (p1Bottom > 0) {
+            const fg = document.createElement('div');
+            fg.className = 'footer-guide';
+            fg.style.height = `${p1Bottom}cm`;
+            fg.textContent = `Page 1 Bottom Margin (${p1Bottom} cm)`;
+            sheet.appendChild(fg);
+          }
+        }
+
+        const content = document.createElement('div');
+        content.className = 'page-content';
+        content.style.padding = idx === 0
+          ? `${p1Top}cm ${side}cm ${p1Bottom}cm ${side}cm`
+          : `${nextTB}cm ${side}cm ${nextTB}cm ${side}cm`;
+        content.style.fontFamily = font;
+        content.style.fontSize = `${sizePt}pt`;
+        content.style.lineHeight = lineHeight;
+        content.style.textAlign = align;
+        content.textContent = pageText;
+
+        sheet.appendChild(content);
+        scaleBox.appendChild(sheet);
+        wrapper.appendChild(meta);
+        wrapper.appendChild(scaleBox);
+        workspace.appendChild(wrapper);
       });
     }
 
     function saveDraft() {
-      const pages = Array.from(document.querySelectorAll('.editor-area')).map(ed => ed.innerHTML);
       const data = {
         paperSize: document.getElementById('paperSize').value,
         stampValue: document.getElementById('stampValue').value,
@@ -766,7 +785,8 @@
         fontFamily: document.getElementById('fontFamily').value,
         fontSize: document.getElementById('fontSize').value,
         lineHeight: document.getElementById('lineHeight').value,
-        pages
+        textAlign: document.getElementById('textAlign').value,
+        text: document.getElementById('masterInput').value
       };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -791,9 +811,9 @@
           document.getElementById('fontFamily').value = data.fontFamily || "'Noto Sans Malayalam', sans-serif";
           document.getElementById('fontSize').value = data.fontSize || 12;
           document.getElementById('lineHeight').value = data.lineHeight || 1.6;
-
-          document.getElementById('pagesWorkspace').innerHTML = '';
-          (data.pages || ['']).forEach(html => addPage(html));
+          document.getElementById('textAlign').value = data.textAlign || 'justify';
+          document.getElementById('masterInput').value = data.text || '';
+          paginateAndRender();
         } catch (err) {
           alert('ഫയൽ വായിക്കാൻ സാധിച്ചില്ല.');
         }
@@ -801,7 +821,9 @@
       reader.readAsText(file);
     }
 
-    addPage();
+    document.addEventListener('DOMContentLoaded', paginateAndRender);
+    window.addEventListener('resize', paginateAndRender);
+    window.addEventListener('load', paginateAndRender);
   </script>
 </body>
 </html>
