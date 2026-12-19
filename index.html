@@ -331,40 +331,52 @@
       pointer-events: none;
     }
 
-    #masterEditor table, .page-content table {
+    /* ================= IDENTICAL STYLING: EDITOR, MEASURER & PREVIEW ================= */
+    #masterEditor table,
+    #measurer table,
+    .page-content table {
       border-collapse: collapse;
       width: 100%;
       margin: 8px 0;
     }
 
     #masterEditor td, #masterEditor th,
+    #measurer td, #measurer th,
     .page-content td, .page-content th {
       border: 1px solid #334155;
       padding: 5px 8px;
     }
 
-    /* Bullet & Numbered List Fixes for Word Paste */
-    #masterEditor ul, .page-content ul {
-      list-style-type: disc;
-      padding-left: 28px;
-      margin: 6px 0;
+    #masterEditor ul, #masterEditor ol,
+    #measurer ul, #measurer ol,
+    .page-content ul, .page-content ol {
+      margin: 4px 0 4px 0 !important;
+      padding: 0 0 0 28px !important;
+      line-height: inherit !important;
     }
 
-    #masterEditor ol, .page-content ol {
-      list-style-type: decimal;
-      padding-left: 28px;
-      margin: 6px 0;
+    #masterEditor ul, #measurer ul, .page-content ul {
+      list-style-type: disc !important;
+      list-style-position: outside !important;
     }
 
-    #masterEditor li, .page-content li {
-      margin-bottom: 4px;
+    #masterEditor ol, #measurer ol, .page-content ol {
+      list-style-type: decimal !important;
+      list-style-position: outside !important;
+    }
+
+    #masterEditor li, #measurer li, .page-content li {
+      margin: 0 0 3px 0 !important;
+      padding: 0 !important;
+      line-height: inherit !important;
       font-family: inherit;
       font-size: inherit;
-      line-height: inherit;
     }
 
-    #masterEditor p, .page-content p {
-      margin: 0 0 6px 0;
+    #masterEditor p, #measurer p, .page-content p {
+      margin: 0 0 6px 0 !important;
+      padding: 0 !important;
+      line-height: inherit !important;
     }
 
     .controls-grid {
@@ -728,7 +740,7 @@
         </div>
       </div>
 
-      <div id="masterEditor" contenteditable="true" oninput="scheduleRender()" data-placeholder="ഇവിടെ ടൈപ്പ് ചെയ്യുക അല്ലെങ്കിൽ MS Word-ൽ നിന്ന് നേരിട്ട് പേസ്റ്റ് ചെയ്യുക... ബുള്ളറ്റ് പോയിന്റുകളും ഫോർമാറ്റിംഗും കൃത്യമായി നിലനിർത്തും."></div>
+      <div id="masterEditor" contenteditable="true" oninput="scheduleRender()" data-placeholder="ഇവിടെ ടൈപ്പ് ചെയ്യുക അല്ലെങ്കിൽ MS Word-ൽ നിന്ന് നേരിട്ട് പേസ്റ്റ് ചെയ്യുക... എഡിറ്ററിലും പ്രിന്റ് പ്രിവ്യൂവിലും ഒരേ അകലത്തിലും സ്റ്റൈലിലും ബുള്ളറ്റ് പോയിന്റുകൾ കാണാം."></div>
     </div>
 
     <!-- 2. PAPER, UNIT & MARGIN SETTINGS -->
@@ -931,7 +943,6 @@
           el.removeAttribute('class');
           el.removeAttribute('lang');
           el.removeAttribute('align');
-          // Unwrap empty/redundant Word <font> or <span> tags
           if (el.tagName === 'FONT') {
             el.removeAttribute('face');
             el.removeAttribute('size');
