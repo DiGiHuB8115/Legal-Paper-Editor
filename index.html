@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DiGi Legal Paper Editor Pro</title>
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700&family=Gayathri:wght@400;700&family=Manjari:wght@400;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Serif+Malayalam:wght@400;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700&family=Gayathri:wght@400;700&family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Lora:ital,wght@0,400;0,700;1,400&family=Manjari:wght@400;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Serif+Malayalam:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-gradient: radial-gradient(circle at top left, #111827 0%, #05070c 55%, #0a141c 100%);
@@ -277,7 +278,7 @@
       font-size: 0.8rem;
       font-family: inherit;
       outline: none;
-      max-width: 155px;
+      max-width: 165px;
     }
 
     .rt-color-wrap {
@@ -315,7 +316,7 @@
       color: #000000;
       font-size: 12pt;
       line-height: 1.6;
-      font-family: 'Noto Sans Malayalam', sans-serif;
+      font-family: Arial, sans-serif;
       outline: none;
     }
 
@@ -535,14 +536,14 @@
     }
 
     .page-content-viewport {
-      width: 100%;
-      height: 100%;
       overflow: hidden;
-      position: relative;
+      position: absolute;
+      box-sizing: border-box;
     }
 
     .page-content {
       width: 100%;
+      box-sizing: border-box;
       color: #000000;
       word-wrap: break-word;
       overflow-wrap: break-word;
@@ -554,6 +555,7 @@
       left: -9999px;
       visibility: hidden;
       pointer-events: none;
+      box-sizing: border-box;
     }
 
     #cmProbe {
@@ -587,7 +589,7 @@
         <img src="https://i.imgur.com/GLqbAYC.png" alt="DiGi" onerror="this.style.display='none'; this.parentElement.textContent='DiGi';">
       </div>
       <div class="digi-title-wrap">
-        <span class="digi-brand-name">DiGi Legal Paper Editor</span>
+        <span class="digi-brand-name">DiGi Legal Paper Editor Pro</span>
         <span class="digi-subtitle">മുദ്രപ്പത്രം &amp; ലീഗൽ ഡോക്യുമെന്റ് എഡിറ്റർ</span>
       </div>
     </div>
@@ -619,20 +621,28 @@
       <div class="rich-toolbar">
         <div class="rt-group">
           <select id="rtFontFamily" class="rt-select" onchange="applyFontFamily(this.value)" title="സെലക്ട് ചെയ്ത അക്ഷരത്തിന്റെ ഫോണ്ട്">
+            <option value="Arial, sans-serif" selected>Arial (Default)</option>
+            <option value="'Times New Roman', serif">Times New Roman</option>
+            <option value="Calibri, Arial, sans-serif">Calibri</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value="Verdana, sans-serif">Verdana</option>
+            <option value="'Roboto', sans-serif">Roboto (Google)</option>
+            <option value="'Open Sans', sans-serif">Open Sans (Google)</option>
+            <option value="'Lato', sans-serif">Lato (Google)</option>
+            <option value="'Inter', sans-serif">Inter (Google)</option>
+            <option value="'Merriweather', serif">Merriweather (Google)</option>
+            <option value="'Lora', serif">Lora (Google)</option>
+            <option value="'Poppins', sans-serif">Poppins (Google)</option>
             <option value="'Noto Sans Malayalam', sans-serif">Noto Sans Malayalam</option>
             <option value="'Noto Serif Malayalam', serif">Noto Serif Malayalam</option>
             <option value="'Manjari', sans-serif">Manjari</option>
             <option value="'Anek Malayalam', sans-serif">Anek Malayalam</option>
             <option value="'Gayathri', sans-serif">Gayathri</option>
-            <option value="'Times New Roman', serif">Times New Roman</option>
-            <option value="Arial, sans-serif">Arial</option>
-            <option value="Georgia, serif">Georgia</option>
-            <option value="Verdana, sans-serif">Verdana</option>
           </select>
         </div>
 
         <div class="rt-group">
-          <select id="rtHeading" class="rt-select" onchange="applyHeading(this.value)" title="ഹെഡിംഗ് സ്റ്റൈൽ" style="max-width:110px;">
+          <select id="rtHeading" class="rt-select" onchange="applyHeading(this.value)" title="ഹെഡിംഗ് സ്റ്റൈൽ" style="max-width:115px;">
             <option value="">Normal / Style</option>
             <option value="P">Normal Text</option>
             <option value="H1">Heading 1 (വലുത്)</option>
@@ -779,13 +789,23 @@
         <div class="field">
           <label>Default ഫോണ്ട് (Font)</label>
           <select id="fontFamily" onchange="paginateAndRender()">
-            <option value="'Noto Sans Malayalam', sans-serif" selected>Noto Sans Malayalam</option>
+            <option value="Arial, sans-serif" selected>Arial (Default)</option>
+            <option value="'Times New Roman', serif">Times New Roman</option>
+            <option value="Calibri, Arial, sans-serif">Calibri</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value="Verdana, sans-serif">Verdana</option>
+            <option value="'Roboto', sans-serif">Roboto (Google)</option>
+            <option value="'Open Sans', sans-serif">Open Sans (Google)</option>
+            <option value="'Lato', sans-serif">Lato (Google)</option>
+            <option value="'Inter', sans-serif">Inter (Google)</option>
+            <option value="'Merriweather', serif">Merriweather (Google)</option>
+            <option value="'Lora', serif">Lora (Google)</option>
+            <option value="'Poppins', sans-serif">Poppins (Google)</option>
+            <option value="'Noto Sans Malayalam', sans-serif">Noto Sans Malayalam</option>
             <option value="'Noto Serif Malayalam', serif">Noto Serif Malayalam</option>
             <option value="'Manjari', sans-serif">Manjari</option>
             <option value="'Anek Malayalam', sans-serif">Anek Malayalam</option>
             <option value="'Gayathri', sans-serif">Gayathri</option>
-            <option value="'Times New Roman', serif">Times New Roman</option>
-            <option value="Arial, sans-serif">Arial</option>
           </select>
         </div>
 
@@ -1128,7 +1148,6 @@
         sheet.style.height = `${hCm}cm`;
 
         const topMargin = idx === 0 ? p1Top : nextTB;
-        const btmMargin = idx === 0 ? p1Bottom : nextTB;
         const visibleH = idx === 0 ? p1MaxH : nextMaxH;
         const offsetY = idx === 0 ? 0 : p1MaxH + (idx - 1) * nextMaxH;
 
@@ -1167,10 +1186,9 @@
 
         const viewport = document.createElement('div');
         viewport.className = 'page-content-viewport';
-        viewport.style.position = 'absolute';
         viewport.style.top = `${topMargin}cm`;
         viewport.style.left = `${leftCm}cm`;
-        viewport.style.right = `${rightCm}cm`;
+        viewport.style.width = `${contentWidthPx}px`;
         viewport.style.height = `${visibleH}px`;
 
         const content = document.createElement('div');
@@ -1232,7 +1250,7 @@
           document.getElementById('nextTopBtm').value = data.nextTopBtm ?? 2.5;
           document.getElementById('leftMargin').value = data.leftMargin ?? data.sideMargin ?? 2.5;
           document.getElementById('rightMargin').value = data.rightMargin ?? data.sideMargin ?? 2.5;
-          document.getElementById('fontFamily').value = data.fontFamily || "'Noto Sans Malayalam', sans-serif";
+          document.getElementById('fontFamily').value = data.fontFamily || 'Arial, sans-serif';
           document.getElementById('fontSize').value = data.fontSize || 12;
           document.getElementById('lineHeight').value = data.lineHeight || 1.6;
           document.getElementById('textAlign').value = data.textAlign || 'justify';
