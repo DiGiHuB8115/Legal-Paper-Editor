@@ -343,10 +343,28 @@
       padding: 5px 8px;
     }
 
-    #masterEditor ul, #masterEditor ol,
-    .page-content ul, .page-content ol {
-      padding-left: 24px;
-      margin: 4px 0;
+    /* Bullet & Numbered List Fixes for Word Paste */
+    #masterEditor ul, .page-content ul {
+      list-style-type: disc;
+      padding-left: 28px;
+      margin: 6px 0;
+    }
+
+    #masterEditor ol, .page-content ol {
+      list-style-type: decimal;
+      padding-left: 28px;
+      margin: 6px 0;
+    }
+
+    #masterEditor li, .page-content li {
+      margin-bottom: 4px;
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+    }
+
+    #masterEditor p, .page-content p {
+      margin: 0 0 6px 0;
     }
 
     .controls-grid {
@@ -710,7 +728,7 @@
         </div>
       </div>
 
-      <div id="masterEditor" contenteditable="true" oninput="scheduleRender()" data-placeholder="ഇവിടെ ടൈപ്പ് ചെയ്യുക അല്ലെങ്കിൽ മാറ്റർ പേസ്റ്റ് ചെയ്യുക... ആവശ്യമായ അക്ഷരങ്ങൾ സെലക്ട് ചെയ്ത് മുകളിലെ ടൂൾബാർ വഴി ഫോണ്ട്, സൈസ്, ഹെഡിംഗ്, ബോൾഡ്, അണ്ടർലൈൻ, കളർ, അലൈൻമെന്റ് എന്നിവ മാറ്റാം."></div>
+      <div id="masterEditor" contenteditable="true" oninput="scheduleRender()" data-placeholder="ഇവിടെ ടൈപ്പ് ചെയ്യുക അല്ലെങ്കിൽ MS Word-ൽ നിന്ന് നേരിട്ട് പേസ്റ്റ് ചെയ്യുക... ബുള്ളറ്റ് പോയിന്റുകളും ഫോർമാറ്റിംഗും കൃത്യമായി നിലനിർത്തും."></div>
     </div>
 
     <!-- 2. PAPER, UNIT & MARGIN SETTINGS -->
@@ -889,6 +907,51 @@
         document.getElementById('themeBtn').textContent = '🌙';
       }
     } catch (e) {}
+
+    // ================= CLEAN MS WORD PASTE HANDLER (PRESERVES BULLETS, LISTS & TABLES) =================
+    document.getElementById('masterEditor').addEventListener('paste', function(e) {
+      const clipboardData = e.clipboardData || window.clipboardData;
+      const htmlData = clipboardData.getData('text/html');
+      const plainData = clipboardData.getData('text/plain');
+
+      if (!htmlData && !plainData) return;
+
+      e.preventDefault();
+
+      if (htmlData) {
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = htmlData;
+
+        // Remove Word junk tags (style, meta, link, script, title, xml)
+        tempDiv.querySelectorAll('style, meta, link, script, title, xml').forEach(el => el.remove());
+
+        // Remove inline styles & Word classes while keeping list & formatting tags intact
+        tempDiv.querySelectorAll('*').forEach(el => {
+          el.removeAttribute('style');
+          el.removeAttribute('class');
+          el.removeAttribute('lang');
+          el.removeAttribute('align');
+          // Unwrap empty/redundant Word <font> or <span> tags
+          if (el.tagName === 'FONT') {
+            el.removeAttribute('face');
+            el.removeAttribute('size');
+            el.removeAttribute('color');
+          }
+        });
+
+        // Clean MS Word comments <!-- ... -->
+        let cleanHtml = tempDiv.innerHTML
+          .replace(/<!--[\s\S]*?-->/g, '')
+          .replace(/<\/?o:p[^>]*>/gi, '')
+          .replace(/&nbsp;\s*&nbsp;/g, ' ');
+
+        document.execCommand('insertHTML', false, cleanHtml);
+      } else {
+        document.execCommand('insertText', false, plainData);
+      }
+
+      scheduleRender();
+    });
 
     // ================= UNIT CONVERSION (cm / mm / in) =================
     function toCm(val, unit) {
