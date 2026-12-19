@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DiGi Legal Paper Editor</title>
+  <title>DiGi Legal Paper Editor Pro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700&family=Gayathri:wght@400;700&family=Manjari:wght@400;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Serif+Malayalam:wght@400;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -154,7 +154,7 @@
 
     /* ================= CONTROLS ================= */
     .controls-wrapper {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 14px auto 10px;
       padding: 0 12px;
       display: flex;
@@ -214,24 +214,138 @@
       border-color: #0369a1;
     }
 
-    #masterInput {
-      width: 100%;
-      min-height: 170px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1.5px solid var(--input-border);
+    /* ================= RICH TEXT TOOLBAR ================= */
+    .rich-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
       background: var(--input-bg);
+      border: 1.5px solid var(--panel-border);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      padding: 8px 10px;
+    }
+
+    .rt-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding-right: 6px;
+      border-right: 1px solid var(--input-border);
+    }
+
+    .rt-group:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .rt-btn {
+      background: rgba(255, 255, 255, 0.08);
       color: var(--text-main);
-      font-size: 0.96rem;
-      line-height: 1.65;
+      border: 1px solid var(--input-border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      min-width: 30px;
+      height: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.15s;
+    }
+
+    body.light-mode .rt-btn {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .rt-btn:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    .rt-select {
+      height: 30px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--input-border);
+      background: var(--panel-bg);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-family: inherit;
+      outline: none;
+      max-width: 155px;
+    }
+
+    .rt-color-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 30px;
+      padding: 0 5px;
+      border-radius: 6px;
+      border: 1px solid var(--input-border);
+      background: var(--panel-bg);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .rt-color-wrap input[type="color"] {
+      width: 20px;
+      height: 20px;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    #masterEditor {
+      width: 100%;
+      min-height: 220px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding: 14px 16px;
+      border-radius: 0 0 10px 10px;
+      border: 1.5px solid var(--input-border);
+      background: #ffffff;
+      color: #000000;
+      font-size: 12pt;
+      line-height: 1.6;
       font-family: 'Noto Sans Malayalam', sans-serif;
-      resize: vertical;
       outline: none;
     }
 
-    #masterInput:focus {
+    #masterEditor:focus {
       border-color: var(--accent-green);
       box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.25);
+    }
+
+    #masterEditor:empty::before {
+      content: attr(data-placeholder);
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    #masterEditor table, .page-content table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 8px 0;
+    }
+
+    #masterEditor td, #masterEditor th,
+    .page-content td, .page-content th {
+      border: 1px solid #334155;
+      padding: 5px 8px;
+    }
+
+    #masterEditor ul, #masterEditor ol,
+    .page-content ul, .page-content ol {
+      padding-left: 24px;
+      margin: 4px 0;
     }
 
     .controls-grid {
@@ -396,13 +510,42 @@
       z-index: 2;
     }
 
-    .page-content {
+    .page-header-text {
+      position: absolute;
+      top: 8px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 9pt;
+      color: #334155;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .page-footer-text {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 9pt;
+      color: #334155;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .page-content-viewport {
       width: 100%;
       height: 100%;
-      color: #000000;
       overflow: hidden;
-      white-space: pre-wrap;
+      position: relative;
+    }
+
+    .page-content {
+      width: 100%;
+      color: #000000;
       word-wrap: break-word;
+      overflow-wrap: break-word;
     }
 
     #cmProbe, #measurer {
@@ -416,11 +559,6 @@
     #cmProbe {
       width: 10cm;
       height: 10cm;
-    }
-
-    #measurer {
-      white-space: pre-wrap;
-      word-wrap: break-word;
     }
 
     /* ================= EXACT 1:1 PRINT ================= */
@@ -465,29 +603,131 @@
   </header>
 
   <section class="controls-wrapper">
-    <!-- 1. DEDICATED PASTE & TYPE BOX (TOP) -->
+    <!-- 1. DEDICATED RICH TEXT EDITOR & TOOLBAR -->
     <div class="control-card paste-card">
       <div class="paste-header">
         <h3>✍️ ഇവിടെ മാറ്റർ പേസ്റ്റ് ചെയ്യുക / ടൈപ്പ് ചെയ്യുക</h3>
         <div class="paste-actions">
-          <button class="btn btn-green" onclick="pasteMatter()">📋 ഇവിടെ പേസ്റ്റ് ചെയ്യുക (Paste)</button>
+          <button class="btn btn-purple" onclick="loadSystemFonts()" title="കമ്പ്യൂട്ടറിലുള്ള എല്ലാ ഫോണ്ടുകളും ലോഡ് ചെയ്യുക">💻 Load System Fonts</button>
+          <button class="btn btn-green" onclick="pasteMatter()">📋 Paste</button>
           <button class="btn btn-red" onclick="clearMatter()">🗑️ Clear</button>
           <span class="page-count-badge" id="pageCountBadge">ആകെ പേജുകൾ: 1</span>
         </div>
       </div>
-      <textarea id="masterInput" oninput="paginateAndRender()" placeholder="മുകളിലെ 'ഇവിടെ പേസ്റ്റ് ചെയ്യുക' ബട്ടൺ അമർത്തുക അല്ലെങ്കിൽ ഈ ബോക്സിൽ തൊട്ട് നിങ്ങളുടെ മാറ്റർ പേസ്റ്റ് ചെയ്യുക... താഴെ ഓരോ പേജായി തനിയെ വിഭജിച്ച് കാണിക്കും."></textarea>
+
+      <!-- RICH TEXT EDITING TOOLBAR -->
+      <div class="rich-toolbar">
+        <div class="rt-group">
+          <select id="rtFontFamily" class="rt-select" onchange="applyFontFamily(this.value)" title="സെലക്ട് ചെയ്ത അക്ഷരത്തിന്റെ ഫോണ്ട്">
+            <option value="'Noto Sans Malayalam', sans-serif">Noto Sans Malayalam</option>
+            <option value="'Noto Serif Malayalam', serif">Noto Serif Malayalam</option>
+            <option value="'Manjari', sans-serif">Manjari</option>
+            <option value="'Anek Malayalam', sans-serif">Anek Malayalam</option>
+            <option value="'Gayathri', sans-serif">Gayathri</option>
+            <option value="'Times New Roman', serif">Times New Roman</option>
+            <option value="Arial, sans-serif">Arial</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value="Verdana, sans-serif">Verdana</option>
+          </select>
+        </div>
+
+        <div class="rt-group">
+          <select id="rtHeading" class="rt-select" onchange="applyHeading(this.value)" title="ഹെഡിംഗ് സ്റ്റൈൽ" style="max-width:110px;">
+            <option value="">Normal / Style</option>
+            <option value="P">Normal Text</option>
+            <option value="H1">Heading 1 (വലുത്)</option>
+            <option value="H2">Heading 2</option>
+            <option value="H3">Heading 3</option>
+            <option value="H4">Heading 4</option>
+          </select>
+          <select id="rtFontSize" class="rt-select" onchange="applySelectionSize(this.value)" title="സെലക്ട് ചെയ്ത അക്ഷരത്തിന്റെ വലിപ്പം" style="max-width:72px;">
+            <option value="">Size</option>
+            <option value="8pt">8 pt</option>
+            <option value="9pt">9 pt</option>
+            <option value="10pt">10 pt</option>
+            <option value="11pt">11 pt</option>
+            <option value="12pt">12 pt</option>
+            <option value="13pt">13 pt</option>
+            <option value="14pt">14 pt</option>
+            <option value="16pt">16 pt</option>
+            <option value="18pt">18 pt</option>
+            <option value="20pt">20 pt</option>
+            <option value="24pt">24 pt</option>
+            <option value="28pt">28 pt</option>
+            <option value="32pt">32 pt</option>
+            <option value="36pt">36 pt</option>
+            <option value="48pt">48 pt</option>
+          </select>
+          <button class="rt-btn" onclick="changeSelectionFontSize(2)" title="വലിപ്പം കൂട്ടുക">A+</button>
+          <button class="rt-btn" onclick="changeSelectionFontSize(-2)" title="വലിപ്പം കുറയ്ക്കുക">A-</button>
+        </div>
+
+        <div class="rt-group">
+          <button class="rt-btn" onclick="execCmd('bold')" title="Bold"><b>B</b></button>
+          <button class="rt-btn" onclick="execCmd('italic')" title="Italic"><i>I</i></button>
+          <button class="rt-btn" onclick="execCmd('underline')" title="Underline"><u>U</u></button>
+          <button class="rt-btn" onclick="execCmd('strikeThrough')" title="Strikethrough"><s>S</s></button>
+        </div>
+
+        <div class="rt-group">
+          <label class="rt-color-wrap" title="അക്ഷരത്തിന്റെ കളർ (Text Color)">
+            <span>A</span>
+            <input type="color" id="rtTextColor" value="#000000" onchange="execCmd('foreColor', this.value)">
+          </label>
+          <label class="rt-color-wrap" title="ഹൈലൈറ്റ് കളർ (Background Highlight)">
+            <span>🖍️</span>
+            <input type="color" id="rtBgColor" value="#ffff00" onchange="execCmd('hiliteColor', this.value)">
+          </label>
+        </div>
+
+        <div class="rt-group">
+          <button class="rt-btn" onclick="execCmd('justifyLeft')" title="Left Align">⬅️</button>
+          <button class="rt-btn" onclick="execCmd('justifyCenter')" title="Center Align">↔️</button>
+          <button class="rt-btn" onclick="execCmd('justifyRight')" title="Right Align">➡️</button>
+          <button class="rt-btn" onclick="execCmd('justifyFull')" title="Justify / Paragraph">≡</button>
+        </div>
+
+        <div class="rt-group">
+          <button class="rt-btn" onclick="execCmd('insertUnorderedList')" title="Bullet List">•≡</button>
+          <button class="rt-btn" onclick="execCmd('insertOrderedList')" title="Numbered List">1≡</button>
+          <button class="rt-btn" onclick="insertTable()" title="ടേബിൾ ചേർക്കുക">⊞</button>
+        </div>
+
+        <div class="rt-group">
+          <button class="rt-btn" onclick="execCmd('undo')" title="Undo">↩️</button>
+          <button class="rt-btn" onclick="execCmd('redo')" title="Redo">↪️</button>
+          <button class="rt-btn" onclick="execCmd('removeFormat')" title="Clear Formatting">🧹</button>
+        </div>
+      </div>
+
+      <div id="masterEditor" contenteditable="true" oninput="scheduleRender()" data-placeholder="ഇവിടെ ടൈപ്പ് ചെയ്യുക അല്ലെങ്കിൽ മാറ്റർ പേസ്റ്റ് ചെയ്യുക... ആവശ്യമായ അക്ഷരങ്ങൾ സെലക്ട് ചെയ്ത് മുകളിലെ ടൂൾബാർ വഴി ഫോണ്ട്, സൈസ്, ഹെഡിംഗ്, ബോൾഡ്, അണ്ടർലൈൻ, കളർ, അലൈൻമെന്റ് എന്നിവ മാറ്റാം."></div>
     </div>
 
-    <!-- 2. PAPER & MARGIN SETTINGS -->
+    <!-- 2. PAPER, UNIT & MARGIN SETTINGS -->
     <div class="control-card">
       <div class="controls-grid">
+        <div class="field">
+          <label>അളവ് യൂണിറ്റ് (Unit)</label>
+          <select id="unitSelect" onchange="changeUnit()">
+            <option value="cm" selected>Centimeters (cm)</option>
+            <option value="mm">Millimeters (mm)</option>
+            <option value="in">Inches (in)</option>
+          </select>
+        </div>
+
         <div class="field">
           <label>പേപ്പർ സൈസ് (Paper Size)</label>
           <select id="paperSize" onchange="paginateAndRender()">
             <option value="21.0,29.7" selected>A4 (21.0 × 29.7 cm)</option>
+            <option value="29.7,42.0">A3 (29.7 × 42.0 cm)</option>
+            <option value="14.8,21.0">A5 (14.8 × 21.0 cm)</option>
             <option value="21.59,35.56">Legal (21.59 × 35.56 cm)</option>
             <option value="21.59,33.02">Foolscap / FS (21.59 × 33.02 cm)</option>
             <option value="21.59,27.94">Letter (21.59 × 27.94 cm)</option>
+            <option value="25.0,35.3">B4 (25.0 × 35.3 cm)</option>
+            <option value="17.6,25.0">B5 (17.6 × 25.0 cm)</option>
+            <option value="27.94,43.18">Tabloid (27.94 × 43.18 cm)</option>
+            <option value="18.41,26.67">Executive (18.41 × 26.67 cm)</option>
           </select>
         </div>
 
@@ -512,27 +752,32 @@
         </div>
 
         <div class="field">
-          <label>Page 1 Top (cm)</label>
+          <label id="lblP1Top">Page 1 Top (cm)</label>
           <input type="number" id="p1Top" value="10.5" step="0.1" min="0" oninput="paginateAndRender()">
         </div>
 
         <div class="field">
-          <label>Page 1 Bottom (cm)</label>
+          <label id="lblP1Bottom">Page 1 Bottom (cm)</label>
           <input type="number" id="p1Bottom" value="2.0" step="0.1" min="0" oninput="paginateAndRender()">
         </div>
 
         <div class="field">
-          <label>Next Pages Top/Btm (cm)</label>
+          <label id="lblNextTB">Next Pages Top/Btm (cm)</label>
           <input type="number" id="nextTopBtm" value="2.5" step="0.1" min="0" oninput="paginateAndRender()">
         </div>
 
         <div class="field">
-          <label>Left / Right Margin (cm)</label>
-          <input type="number" id="sideMargin" value="2.5" step="0.1" min="0" oninput="paginateAndRender()">
+          <label id="lblLeft">Left Margin (cm)</label>
+          <input type="number" id="leftMargin" value="2.5" step="0.1" min="0" oninput="paginateAndRender()">
         </div>
 
         <div class="field">
-          <label>ഫോണ്ട് (Font)</label>
+          <label id="lblRight">Right Margin (cm)</label>
+          <input type="number" id="rightMargin" value="2.5" step="0.1" min="0" oninput="paginateAndRender()">
+        </div>
+
+        <div class="field">
+          <label>Default ഫോണ്ട് (Font)</label>
           <select id="fontFamily" onchange="paginateAndRender()">
             <option value="'Noto Sans Malayalam', sans-serif" selected>Noto Sans Malayalam</option>
             <option value="'Noto Serif Malayalam', serif">Noto Serif Malayalam</option>
@@ -545,16 +790,32 @@
         </div>
 
         <div class="field">
-          <label>Size (pt), Line &amp; Align</label>
+          <label>Default Size (pt), Line &amp; Align</label>
           <div style="display:flex; gap:4px;">
-            <input type="number" id="fontSize" value="12" min="8" max="24" style="width:32%;" oninput="paginateAndRender()">
+            <input type="number" id="fontSize" value="12" min="6" max="72" style="width:32%;" oninput="paginateAndRender()">
             <input type="number" id="lineHeight" value="1.6" step="0.1" min="1" max="3" style="width:32%;" oninput="paginateAndRender()">
             <select id="textAlign" style="width:36%;" onchange="paginateAndRender()">
               <option value="justify" selected>Justify</option>
               <option value="left">Left</option>
               <option value="center">Center</option>
+              <option value="right">Right</option>
             </select>
           </div>
+        </div>
+
+        <div class="field">
+          <label>ഹെഡർ ടെക്സ്റ്റ് (Header)</label>
+          <input type="text" id="headerText" placeholder="ഉദാ: ഉടമ്പടി / Agreement" oninput="paginateAndRender()">
+        </div>
+
+        <div class="field">
+          <label>ഫൂട്ടർ &amp; പേജ് നമ്പർ</label>
+          <select id="footerMode" onchange="paginateAndRender()">
+            <option value="none" selected>വേണ്ട (None)</option>
+            <option value="page_of">Page 1 of N</option>
+            <option value="page_num">Page 1</option>
+            <option value="ml_page">പേജ് 1 / N</option>
+          </select>
         </div>
       </div>
 
@@ -575,6 +836,8 @@
 
   <script>
     const mlDays = ['ഞായർ', 'തിങ്കൾ', 'ചൊവ്വ', 'ബുധൻ', 'വ്യാഴം', 'വെള്ളി', 'ശനി'];
+    let currentUnit = 'cm';
+    let renderTimer = null;
 
     function updateClock() {
       const now = new Date();
@@ -607,28 +870,149 @@
       }
     } catch (e) {}
 
+    // ================= UNIT CONVERSION (cm / mm / in) =================
+    function toCm(val, unit) {
+      if (unit === 'mm') return val / 10;
+      if (unit === 'in') return val * 2.54;
+      return val;
+    }
+
+    function fromCm(cm, unit) {
+      if (unit === 'mm') return cm * 10;
+      if (unit === 'in') return cm / 2.54;
+      return cm;
+    }
+
+    function changeUnit() {
+      const newUnit = document.getElementById('unitSelect').value;
+      const ids = ['p1Top', 'p1Bottom', 'nextTopBtm', 'leftMargin', 'rightMargin'];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        const cmVal = toCm(parseFloat(el.value) || 0, currentUnit);
+        el.value = fromCm(cmVal, newUnit).toFixed(newUnit === 'mm' ? 1 : 2);
+        el.step = newUnit === 'mm' ? '1' : (newUnit === 'in' ? '0.05' : '0.1');
+      });
+      currentUnit = newUnit;
+      document.getElementById('lblP1Top').textContent = `Page 1 Top (${newUnit})`;
+      document.getElementById('lblP1Bottom').textContent = `Page 1 Bottom (${newUnit})`;
+      document.getElementById('lblNextTB').textContent = `Next Pages Top/Btm (${newUnit})`;
+      document.getElementById('lblLeft').textContent = `Left Margin (${newUnit})`;
+      document.getElementById('lblRight').textContent = `Right Margin (${newUnit})`;
+      paginateAndRender();
+    }
+
+    // ================= SYSTEM FONTS LOADER =================
+    async function loadSystemFonts() {
+      if (!('queryLocalFonts' in window)) {
+        alert('ഈ ബ്രൗസർ System Fonts ലോഡ് ചെയ്യുന്നതിനെ പിന്തുണയ്ക്കുന്നില്ല. ദയവായി Google Chrome അല്ലെങ്കിൽ Microsoft Edge (Desktop) ഉപയോഗിക്കുക.');
+        return;
+      }
+      try {
+        const fonts = await window.queryLocalFonts();
+        const families = [...new Set(fonts.map(f => f.family))].sort();
+        const rtSel = document.getElementById('rtFontFamily');
+        const defSel = document.getElementById('fontFamily');
+
+        [rtSel, defSel].forEach(sel => {
+          const existing = new Set([...sel.options].map(o => o.textContent));
+          families.forEach(fam => {
+            if (!existing.has(fam)) {
+              const opt = document.createElement('option');
+              opt.value = `"${fam}", sans-serif`;
+              opt.textContent = fam;
+              sel.appendChild(opt);
+            }
+          });
+        });
+        alert(`കമ്പ്യൂട്ടറിലെ ${families.length} ഫോണ്ടുകൾ വിജയകരമായി ലിസ്റ്റിലേക്ക് ചേർത്തു!`);
+      } catch (err) {
+        alert('ഫോണ്ടുകൾ ആക്സസ് ചെയ്യാൻ പെർമിഷൻ ലഭിച്ചില്ല.');
+      }
+    }
+
+    // ================= RICH TEXT COMMANDS =================
+    function execCmd(cmd, value = null) {
+      document.getElementById('masterEditor').focus();
+      document.execCommand(cmd, false, value);
+      scheduleRender();
+    }
+
+    function applyFontFamily(fontVal) {
+      if (!fontVal) return;
+      execCmd('fontName', fontVal);
+    }
+
+    function applyHeading(tag) {
+      if (!tag) return;
+      execCmd('formatBlock', tag);
+      document.getElementById('rtHeading').value = '';
+    }
+
+    function applySelectionSize(sizeStr) {
+      if (!sizeStr) return;
+      const sel = window.getSelection();
+      if (!sel.rangeCount || sel.isCollapsed) return;
+      const range = sel.getRangeAt(0);
+      const span = document.createElement('span');
+      span.style.fontSize = sizeStr;
+      span.appendChild(range.extractContents());
+      range.insertNode(span);
+      sel.removeAllRanges();
+      const newRange = document.createRange();
+      newRange.selectNodeContents(span);
+      sel.addRange(newRange);
+      document.getElementById('rtFontSize').value = '';
+      scheduleRender();
+    }
+
+    function changeSelectionFontSize(deltaPt) {
+      const sel = window.getSelection();
+      if (!sel.rangeCount || sel.isCollapsed) return;
+      const anchor = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+      const computedPx = parseFloat(window.getComputedStyle(anchor).fontSize) || 16;
+      const currentPt = Math.round(computedPx * 0.75);
+      const nextPt = Math.max(6, Math.min(72, currentPt + deltaPt));
+      applySelectionSize(`${nextPt}pt`);
+    }
+
+    function insertTable() {
+      const rows = parseInt(prompt('വരികളുടെ എണ്ണം (Rows):', '3'), 10);
+      const cols = parseInt(prompt('കോളങ്ങളുടെ എണ്ണം (Columns):', '3'), 10);
+      if (!rows || !cols || rows < 1 || cols < 1) return;
+      let html = '<table><tbody>';
+      for (let r = 0; r < rows; r++) {
+        html += '<tr>';
+        for (let c = 0; c < cols; c++) {
+          html += '<td>&nbsp;</td>';
+        }
+        html += '</tr>';
+      }
+      html += '</tbody></table><p></p>';
+      execCmd('insertHTML', html);
+    }
+
     // Dedicated Paste Button Function
     async function pasteMatter() {
-      const box = document.getElementById('masterInput');
+      const box = document.getElementById('masterEditor');
       box.focus();
       try {
         if (navigator.clipboard && navigator.clipboard.readText) {
           const text = await navigator.clipboard.readText();
           if (text) {
-            box.value = box.value ? (box.value + '\n' + text) : text;
-            paginateAndRender();
+            document.execCommand('insertText', false, text);
+            scheduleRender();
             return;
           }
         }
-        alert('ഈ ബോക്സിൽ ലോംഗ് പ്രസ്സ് (Long Press) ചെയ്ത് Paste അമർത്തുക.');
+        alert('ഈ ബോക്സിൽ ലോംഗ് പ്രസ്സ് (Long Press) അല്ലെങ്കിൽ Ctrl+V അമർത്തി Paste ചെയ്യുക.');
       } catch (err) {
-        alert('ഈ ബോക്സിൽ ലോംഗ് പ്രസ്സ് (Long Press) ചെയ്ത് Paste അമർത്തുക.');
+        alert('ഈ ബോക്സിൽ ലോംഗ് പ്രസ്സ് (Long Press) അല്ലെങ്കിൽ Ctrl+V അമർത്തി Paste ചെയ്യുക.');
       }
     }
 
     function clearMatter() {
       if (confirm('എല്ലാ മാറ്ററും മായ്ക്കണോ?')) {
-        document.getElementById('masterInput').value = '';
+        document.getElementById('masterEditor').innerHTML = '';
         paginateAndRender();
       }
     }
@@ -636,33 +1020,51 @@
     function addCustomPaper() {
       const name = prompt('പേപ്പറിന്റെ പേര് നൽകുക (ഉദാ: Bond Paper):');
       if (!name) return;
-      const w = parseFloat(prompt('വീതി (Width in cm):', '21.0'));
-      const h = parseFloat(prompt('ഉയരം (Height in cm):', '29.7'));
+      const w = parseFloat(prompt(`വീതി (Width in ${currentUnit}):`, currentUnit === 'mm' ? '210' : (currentUnit === 'in' ? '8.27' : '21.0')));
+      const h = parseFloat(prompt(`ഉയരം (Height in ${currentUnit}):`, currentUnit === 'mm' ? '297' : (currentUnit === 'in' ? '11.69' : '29.7')));
       if (isNaN(w) || isNaN(h) || w <= 0 || h <= 0) {
         alert('കൃത്യമായ അളവ് നൽകുക.');
         return;
       }
+      const wCm = toCm(w, currentUnit);
+      const hCm = toCm(h, currentUnit);
       const sel = document.getElementById('paperSize');
       const opt = document.createElement('option');
-      opt.value = `${w},${h}`;
-      opt.textContent = `${name} (${w} × ${h} cm)`;
+      opt.value = `${wCm.toFixed(2)},${hCm.toFixed(2)}`;
+      opt.textContent = `${name} (${w} × ${h} ${currentUnit})`;
       opt.selected = true;
       sel.appendChild(opt);
       paginateAndRender();
     }
 
+    function scheduleRender() {
+      clearTimeout(renderTimer);
+      renderTimer = setTimeout(paginateAndRender, 120);
+    }
+
+    // ================= AUTO-PAGINATION ENGINE =================
     function paginateAndRender() {
       const [wCm, hCm] = document.getElementById('paperSize').value.split(',').map(Number);
-      const p1Top = parseFloat(document.getElementById('p1Top').value) || 0;
-      const p1Bottom = parseFloat(document.getElementById('p1Bottom').value) || 0;
-      const nextTB = parseFloat(document.getElementById('nextTopBtm').value) || 0;
-      const side = parseFloat(document.getElementById('sideMargin').value) || 0;
+      const p1Top = toCm(parseFloat(document.getElementById('p1Top').value) || 0, currentUnit);
+      const p1Bottom = toCm(parseFloat(document.getElementById('p1Bottom').value) || 0, currentUnit);
+      const nextTB = toCm(parseFloat(document.getElementById('nextTopBtm').value) || 0, currentUnit);
+      const leftCm = toCm(parseFloat(document.getElementById('leftMargin').value) || 0, currentUnit);
+      const rightCm = toCm(parseFloat(document.getElementById('rightMargin').value) || 0, currentUnit);
+
       const font = document.getElementById('fontFamily').value;
       const sizePt = parseFloat(document.getElementById('fontSize').value) || 12;
       const lineHeight = parseFloat(document.getElementById('lineHeight').value) || 1.6;
       const align = document.getElementById('textAlign').value;
       const stampText = document.getElementById('stampValue').value;
-      const fullText = document.getElementById('masterInput').value;
+      const headerTxt = document.getElementById('headerText').value.trim();
+      const footerMode = document.getElementById('footerMode').value;
+
+      const editorEl = document.getElementById('masterEditor');
+      editorEl.style.fontFamily = font;
+      editorEl.style.fontSize = `${sizePt}pt`;
+      editorEl.style.lineHeight = lineHeight;
+      editorEl.style.textAlign = align;
+      const htmlContent = editorEl.innerHTML;
 
       let printStyle = document.getElementById('dynamicPrintPage');
       if (!printStyle) {
@@ -675,9 +1077,9 @@
       const probe = document.getElementById('cmProbe');
       const pxPerCm = (probe && probe.offsetWidth > 0) ? (probe.offsetWidth / 10) : 37.795;
 
-      const contentWidthPx = Math.max(50, (wCm - side * 2) * pxPerCm);
-      const p1MaxH = Math.max(40, (hCm - p1Top - p1Bottom) * pxPerCm - 2);
-      const nextMaxH = Math.max(40, (hCm - nextTB * 2) * pxPerCm - 2);
+      const contentWidthPx = Math.max(50, (wCm - leftCm - rightCm) * pxPerCm);
+      const p1MaxH = Math.max(40, (hCm - p1Top - p1Bottom) * pxPerCm);
+      const nextMaxH = Math.max(40, (hCm - nextTB * 2) * pxPerCm);
 
       const measurer = document.getElementById('measurer');
       measurer.style.width = `${contentWidthPx}px`;
@@ -685,37 +1087,24 @@
       measurer.style.fontSize = `${sizePt}pt`;
       measurer.style.lineHeight = lineHeight;
       measurer.style.textAlign = align;
+      measurer.innerHTML = htmlContent || '&nbsp;';
 
-      const tokens = fullText.length ? (fullText.match(/(\S+|\s+)/g) || []) : [];
-      const pages = [];
-      let currentPageText = '';
-      let currentMaxH = p1MaxH;
-
-      for (let i = 0; i < tokens.length; i++) {
-        const token = tokens[i];
-        const testText = currentPageText + token;
-        measurer.textContent = testText;
-
-        if (measurer.scrollHeight > currentMaxH && currentPageText.trim().length > 0) {
-          pages.push(currentPageText.trimEnd());
-          currentPageText = token.replace(/^\s+/, '');
-          currentMaxH = nextMaxH;
-        } else {
-          currentPageText = testText;
-        }
+      const totalH = measurer.scrollHeight;
+      let totalPages = 1;
+      if (totalH > p1MaxH) {
+        totalPages = 1 + Math.ceil((totalH - p1MaxH) / nextMaxH);
       }
-      pages.push(currentPageText);
 
       const workspace = document.getElementById('pagesWorkspace');
       workspace.innerHTML = '';
-      document.getElementById('pageCountBadge').textContent = `ആകെ പേജുകൾ: ${pages.length}`;
+      document.getElementById('pageCountBadge').textContent = `ആകെ പേജുകൾ: ${totalPages}`;
 
       const paperWidthPx = wCm * pxPerCm;
       const paperHeightPx = hCm * pxPerCm;
       const availScreenW = Math.max(280, window.innerWidth - 24);
       const scale = availScreenW < paperWidthPx ? (availScreenW / paperWidthPx) : 1;
 
-      pages.forEach((pageText, idx) => {
+      for (let idx = 0; idx < totalPages; idx++) {
         const wrapper = document.createElement('div');
         wrapper.className = 'page-wrapper';
 
@@ -738,55 +1127,87 @@
         sheet.style.width = `${wCm}cm`;
         sheet.style.height = `${hCm}cm`;
 
+        const topMargin = idx === 0 ? p1Top : nextTB;
+        const btmMargin = idx === 0 ? p1Bottom : nextTB;
+        const visibleH = idx === 0 ? p1MaxH : nextMaxH;
+        const offsetY = idx === 0 ? 0 : p1MaxH + (idx - 1) * nextMaxH;
+
         if (idx === 0) {
           if (p1Top > 0 && !stampText.includes('Plain')) {
             const sg = document.createElement('div');
             sg.className = 'stamp-guide';
             sg.style.height = `${p1Top}cm`;
-            sg.innerHTML = `<span>${stampText}</span><small>പ്രിന്റ് ചെയ്യുമ്പോൾ ഈ ബോക്സ് വരില്ല (${p1Top} cm ഒഴിച്ചിട്ടിരിക്കുന്നു)</small>`;
+            sg.innerHTML = `<span>${stampText}</span><small>പ്രിന്റ് ചെയ്യുമ്പോൾ ഈ ബോക്സ് വരില്ല (${document.getElementById('p1Top').value} ${currentUnit} ഒഴിച്ചിട്ടിരിക്കുന്നു)</small>`;
             sheet.appendChild(sg);
           }
           if (p1Bottom > 0) {
             const fg = document.createElement('div');
             fg.className = 'footer-guide';
             fg.style.height = `${p1Bottom}cm`;
-            fg.textContent = `Page 1 Bottom Margin (${p1Bottom} cm)`;
+            fg.textContent = `Page 1 Bottom Margin (${document.getElementById('p1Bottom').value} ${currentUnit})`;
             sheet.appendChild(fg);
           }
         }
 
+        if (headerTxt && (idx > 0 || stampText.includes('Plain'))) {
+          const hd = document.createElement('div');
+          hd.className = 'page-header-text';
+          hd.textContent = headerTxt;
+          sheet.appendChild(hd);
+        }
+
+        if (footerMode !== 'none') {
+          const ft = document.createElement('div');
+          ft.className = 'page-footer-text';
+          if (footerMode === 'page_of') ft.textContent = `Page ${idx + 1} of ${totalPages}`;
+          else if (footerMode === 'page_num') ft.textContent = `Page ${idx + 1}`;
+          else if (footerMode === 'ml_page') ft.textContent = `പേജ് ${idx + 1} / ${totalPages}`;
+          sheet.appendChild(ft);
+        }
+
+        const viewport = document.createElement('div');
+        viewport.className = 'page-content-viewport';
+        viewport.style.position = 'absolute';
+        viewport.style.top = `${topMargin}cm`;
+        viewport.style.left = `${leftCm}cm`;
+        viewport.style.right = `${rightCm}cm`;
+        viewport.style.height = `${visibleH}px`;
+
         const content = document.createElement('div');
         content.className = 'page-content';
-        content.style.padding = idx === 0
-          ? `${p1Top}cm ${side}cm ${p1Bottom}cm ${side}cm`
-          : `${nextTB}cm ${side}cm ${nextTB}cm ${side}cm`;
         content.style.fontFamily = font;
         content.style.fontSize = `${sizePt}pt`;
         content.style.lineHeight = lineHeight;
         content.style.textAlign = align;
-        content.textContent = pageText;
+        content.style.transform = `translateY(-${offsetY}px)`;
+        content.innerHTML = htmlContent;
 
-        sheet.appendChild(content);
+        viewport.appendChild(content);
+        sheet.appendChild(viewport);
         scaleBox.appendChild(sheet);
         wrapper.appendChild(meta);
         wrapper.appendChild(scaleBox);
         workspace.appendChild(wrapper);
-      });
+      }
     }
 
     function saveDraft() {
       const data = {
+        unit: currentUnit,
         paperSize: document.getElementById('paperSize').value,
         stampValue: document.getElementById('stampValue').value,
         p1Top: document.getElementById('p1Top').value,
         p1Bottom: document.getElementById('p1Bottom').value,
         nextTopBtm: document.getElementById('nextTopBtm').value,
-        sideMargin: document.getElementById('sideMargin').value,
+        leftMargin: document.getElementById('leftMargin').value,
+        rightMargin: document.getElementById('rightMargin').value,
         fontFamily: document.getElementById('fontFamily').value,
         fontSize: document.getElementById('fontSize').value,
         lineHeight: document.getElementById('lineHeight').value,
         textAlign: document.getElementById('textAlign').value,
-        text: document.getElementById('masterInput').value
+        headerText: document.getElementById('headerText').value,
+        footerMode: document.getElementById('footerMode').value,
+        html: document.getElementById('masterEditor').innerHTML
       };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -802,17 +1223,22 @@
       reader.onload = function(e) {
         try {
           const data = JSON.parse(e.target.result);
+          currentUnit = data.unit || 'cm';
+          document.getElementById('unitSelect').value = currentUnit;
           document.getElementById('paperSize').value = data.paperSize || '21.0,29.7';
           document.getElementById('stampValue').value = data.stampValue || '₹100 മുദ്രപ്പത്രം (Indian Non-Judicial)';
           document.getElementById('p1Top').value = data.p1Top ?? 10.5;
           document.getElementById('p1Bottom').value = data.p1Bottom ?? 2.0;
           document.getElementById('nextTopBtm').value = data.nextTopBtm ?? 2.5;
-          document.getElementById('sideMargin').value = data.sideMargin ?? 2.5;
+          document.getElementById('leftMargin').value = data.leftMargin ?? data.sideMargin ?? 2.5;
+          document.getElementById('rightMargin').value = data.rightMargin ?? data.sideMargin ?? 2.5;
           document.getElementById('fontFamily').value = data.fontFamily || "'Noto Sans Malayalam', sans-serif";
           document.getElementById('fontSize').value = data.fontSize || 12;
           document.getElementById('lineHeight').value = data.lineHeight || 1.6;
           document.getElementById('textAlign').value = data.textAlign || 'justify';
-          document.getElementById('masterInput').value = data.text || '';
+          document.getElementById('headerText').value = data.headerText || '';
+          document.getElementById('footerMode').value = data.footerMode || 'none';
+          document.getElementById('masterEditor').innerHTML = data.html || data.text || '';
           paginateAndRender();
         } catch (err) {
           alert('ഫയൽ വായിക്കാൻ സാധിച്ചില്ല.');
